@@ -63,7 +63,9 @@ Destination cards and "Currently exploring" use the per-city photos below
 ## Lifestyle (`/lifestyle`)
 
 Sections "A fragrance can tell a story.", "Good taste is meant to be shared." and
-"Some places stay with you." reuse photos #8, #9 and #10 from the home.
+"Some places stay with you." have their own slots (`gabrielle-lifestyle-scent`,
+`gabrielle-lifestyle-table`, `gabrielle-lifestyle-places`, portrait 4:5). Until one is
+uploaded, the section shows the matching home photo (#8, #9, #10) — the backoffice says so.
 
 | # | File name (without extension) | Where | Format |
 |---|---|---|---|

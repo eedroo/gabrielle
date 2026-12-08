@@ -133,7 +133,7 @@ export function Badge({ tone, children }: { tone: "green" | "amber" | "grey"; ch
   const tones = {
     green: "bg-emerald-50 text-emerald-800 ring-emerald-700/20",
     amber: "bg-amber-50 text-amber-800 ring-amber-700/20",
-    grey: "bg-obsidian/5 text-obsidian/60 ring-obsidian/10",
+    grey: "bg-[#f1ede6] text-obsidian/70 ring-obsidian/10",
   };
   return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${tones[tone]}`}>{children}</span>;
 }

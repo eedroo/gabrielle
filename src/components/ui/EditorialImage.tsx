@@ -13,14 +13,18 @@ type Props = {
 
 /**
  * Renders, in order of preference: the official photo saved in the backoffice
- * for `image.slot`, the file in /public/images, or an on-brand placeholder.
+ * for `image.slot`, the file in /public/images, then the same two for
+ * `image.fallback` (a slot whose photo is borrowed until this one has its own),
+ * or an on-brand placeholder.
  */
 export async function EditorialImage({ image: given, className = "", sizes = "100vw", priority, tone = "dark" }: Props) {
-  const override = given.slot ? (await getMediaOverrides()).get(given.slot) : undefined;
+  const overrides = await getMediaOverrides();
+  const own = given.slot ? overrides.get(given.slot) : undefined;
+  const borrowed = given.fallback ? overrides.get(given.fallback.slot) : undefined;
   const image = {
     ...given,
-    src: override?.image_url || given.src,
-    alt: override?.alt || given.alt,
+    src: own?.image_url || given.src || borrowed?.image_url || given.fallback?.src || null,
+    alt: own?.alt || given.alt,
   };
   // Background images pass "absolute"; adding "relative" too would collapse them to zero height.
   const position = /(^|\s)(absolute|fixed)(\s|$)/.test(className) ? "" : "relative";

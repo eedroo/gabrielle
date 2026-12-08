@@ -1,7 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import { resolveImage, resolveVideo } from "@/lib/images";
-import { allSlots, slotGroups, type Slot } from "@/content/slots";
+import { allSlots, slotGroups, slotLabel, type Slot } from "@/content/slots";
 import type { MediaOverride } from "@/lib/media-slots";
 
 /** Backoffice reads go straight to the database (no static fallback). */
@@ -34,7 +34,9 @@ export async function listTravels(): Promise<AdminTravel[]> {
 export type SlotState = Slot & {
   official: { image: string | null; video: string | null; videoMobile: string | null; alt: string | null };
   temporary: { image: string | null; video: string | null };
-  status: "official" | "temporary" | "missing";
+  /** "borrowed": no photo of its own yet, the website shows `borrowed.from`'s photo. */
+  status: "official" | "temporary" | "borrowed" | "missing";
+  borrowed: { from: string; label: string; image: string | null } | null;
 };
 
 export async function listSlotStates(): Promise<{ page: string; href: string; slots: SlotState[] }[]> {
@@ -47,8 +49,10 @@ export async function listSlotStates(): Promise<{ page: string; href: string; sl
       const tempImage = resolveImage(s.slot);
       const tempVideo = s.video ? (resolveVideo(s.slot)?.src ?? null) : null;
       const official = { image: o?.image_url ?? null, video: o?.video_url ?? null, videoMobile: o?.video_mobile_url ?? null, alt: o?.alt ?? null };
-      const status = official.image ? "official" : tempImage ? "temporary" : "missing";
-      return { ...s, official, temporary: { image: tempImage, video: tempVideo }, status };
+      const lender = s.borrowsFrom ? (bySlot.get(s.borrowsFrom)?.image_url ?? resolveImage(s.borrowsFrom)) : null;
+      const borrowed = s.borrowsFrom && lender ? { from: s.borrowsFrom, label: slotLabel(s.borrowsFrom), image: lender } : null;
+      const status = official.image ? "official" : tempImage ? "temporary" : borrowed ? "borrowed" : "missing";
+      return { ...s, official, temporary: { image: tempImage, video: tempVideo }, status, borrowed };
     }),
   }));
 }
@@ -59,6 +63,7 @@ export async function slotSummary() {
   return {
     total: allSlots.length,
     official: slots.filter((s) => s.status === "official").length,
+    borrowed: slots.filter((s) => s.status === "borrowed").length,
     temporary: slots.filter((s) => s.status === "temporary").length,
     missing: slots.filter((s) => s.status === "missing").length,
   };

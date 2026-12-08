@@ -9,12 +9,13 @@ import type { SlotState } from "@/lib/admin/queries";
 const statusBadge = {
   official: <Badge tone="green">Official</Badge>,
   temporary: <Badge tone="amber">Temporary</Badge>,
+  borrowed: <Badge tone="grey">Using another photo</Badge>,
   missing: <Badge tone="grey">Missing</Badge>,
 };
 
 export function SlotCard({ slot, storage }: { slot: SlotState; storage: "blob" | "local" }) {
   const [state, action] = useActionState(saveSlotAlt, undefined);
-  const preview = slot.official.image ?? slot.temporary.image;
+  const preview = slot.official.image ?? slot.temporary.image ?? slot.borrowed?.image ?? null;
   const video = slot.official.video ?? slot.temporary.video;
 
   return (
@@ -35,6 +36,16 @@ export function SlotCard({ slot, storage }: { slot: SlotState; storage: "blob" |
           <p className="font-medium">{slot.label}</p>
           <p className="mt-0.5 text-xs text-obsidian/55">{slot.format}</p>
           <p className="mt-1 break-all font-mono text-[0.6875rem] text-obsidian/40">{slot.slot}</p>
+          {slot.status === "borrowed" && slot.borrowed && (
+            <p className="mt-2 rounded-md bg-obsidian/5 px-2.5 py-2 text-xs text-obsidian/70">
+              No photo of its own yet, so the website shows the photo from <strong>{slot.borrowed.label}</strong>. Upload one here to give this section its own photo.
+            </p>
+          )}
+          {slot.alsoUsedOn && (
+            <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-2 text-xs text-amber-900">
+              <strong>Also used on:</strong> {slot.alsoUsedOn}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

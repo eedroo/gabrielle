@@ -20,8 +20,14 @@ export function resolveImage(name: string): string | null {
 /**
  * Photo by SEO file name (see docs/IMAGES.md) + descriptive alt text.
  * `slot` lets the backoffice replace it with the official photo (src/lib/media-slots.ts).
+ * `fallbackSlot`: while this slot has no photo of its own, show that slot's photo instead.
  */
-export const photo = (name: string, alt: string) => ({ slot: name, src: resolveImage(name), alt });
+export const photo = (name: string, alt: string, fallbackSlot?: string) => ({
+  slot: name,
+  src: resolveImage(name),
+  alt,
+  ...(fallbackSlot && { fallback: { slot: fallbackSlot, src: resolveImage(fallbackSlot) } }),
+});
 
 /**
  * Every photo named "<prefix>-NN.<ext>" (e.g. gabrielle-gallery-editorial-01.jpg),

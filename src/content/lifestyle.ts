@@ -68,7 +68,7 @@ export const lifestyle = {
       "Some fragrances evoke memories, others create an atmosphere or become part of the way we are remembered.",
       "A selection of scents I particularly enjoy, appreciate or would love to discover.",
     ],
-    image: photo("gabrielle-lifestyle-fragrance-01", "A favourite fragrance on a vanity table"),
+    image: photo("gabrielle-lifestyle-scent", "A favourite fragrance on a vanity table", "gabrielle-lifestyle-fragrance-01"),
     items: fragrances.map(withPhoto("fragrance")),
   },
   gastronomy: {
@@ -78,7 +78,7 @@ export const lifestyle = {
       "A beautiful setting, a thoughtfully prepared meal and a good glass of wine can turn an ordinary evening into something special.",
       "I appreciate gastronomy not only for its flavours, but also for the atmosphere, creativity and stories that surround it.",
     ],
-    image: photo("gabrielle-lifestyle-wine-01", "A glass of wine at an intimate dinner"),
+    image: photo("gabrielle-lifestyle-table", "A glass of wine at an intimate dinner", "gabrielle-lifestyle-wine-01"),
   },
   places: {
     eyebrow: "Places that inspire",
@@ -87,7 +87,7 @@ export const lifestyle = {
       "From intimate restaurants and elegant hotels to beautiful cities and unexpected discoveries, I find inspiration in the places and experiences that make us feel something.",
       "A little collection of places I admire and experiences worth remembering.",
     ],
-    image: photo("gabrielle-lifestyle-places-01", "An elegant hotel interior"),
+    image: photo("gabrielle-lifestyle-places", "An elegant hotel interior", "gabrielle-lifestyle-places-01"),
     items: places.map(withPhoto("place")),
   },
   gestures: {

@@ -8,6 +8,10 @@ export type Slot = {
   format: string;
   /** Background video allowed (photo is the cover) */
   video?: boolean;
+  /** Until this slot has its own photo, the website shows this other slot's photo. */
+  borrowsFrom?: string;
+  /** Where else on the website this same photo appears. */
+  alsoUsedOn?: string;
 };
 
 export type SlotGroup = { page: string; href: string; slots: Slot[] };
@@ -18,6 +22,8 @@ const LANDSCAPE = "Landscape 16:9";
 const PORTRAIT_45 = "Portrait 4:5";
 const PORTRAIT_34 = "Portrait 3:4";
 const SQUARE = "Square 1:1";
+const GALLERY_FALLBACK = "Gallery page, until photos are uploaded in Gallery.";
+const LIFESTYLE_BORROW = "Lifestyle page section, until that section has its own photo (Lifestyle group below).";
 
 export const slotGroups: SlotGroup[] = [
   {
@@ -27,17 +33,22 @@ export const slotGroups: SlotGroup[] = [
       { slot: "gabrielle-independent-companion-hero", label: "Hero", format: LANDSCAPE, video: true },
       { slot: "gabrielle-about-portrait-01", label: "Beyond first impressions", format: PORTRAIT_45 },
       { slot: "gabrielle-home-occasion", label: "Your time, your occasion", format: LANDSCAPE, video: true },
-      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34 },
-      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34 },
-      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34 },
-      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34 },
-      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34 },
+      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
+      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
+      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
+      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
+      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
       { slot: "gabrielle-home-connection", label: "Some things are better felt", format: LANDSCAPE, video: true },
       { slot: "gabrielle-book-me-portrait-01", label: "Let’s make time… (Book an Appointment)", format: LANDSCAPE_LEFT },
-      { slot: "gabrielle-travels-city-skyline", label: "Destinations (default city photo)", format: PORTRAIT_45 },
-      { slot: "gabrielle-lifestyle-fragrance-01", label: "A world of my own (tall)", format: "Vertical 3:5" },
-      { slot: "gabrielle-lifestyle-wine-01", label: "A world of my own (top)", format: SQUARE },
-      { slot: "gabrielle-lifestyle-places-01", label: "A world of my own (bottom)", format: SQUARE },
+      {
+        slot: "gabrielle-travels-city-skyline",
+        label: "Destinations (default city photo)",
+        format: PORTRAIT_45,
+        alsoUsedOn: "Home banner “Are you in…?” and Travels destination cards, for every destination without its own photo (Travels).",
+      },
+      { slot: "gabrielle-lifestyle-fragrance-01", label: "Lifestyle preview “A world of my own” (tall)", format: "Vertical 3:5", alsoUsedOn: LIFESTYLE_BORROW },
+      { slot: "gabrielle-lifestyle-wine-01", label: "Lifestyle preview “A world of my own” (top)", format: SQUARE, alsoUsedOn: LIFESTYLE_BORROW },
+      { slot: "gabrielle-lifestyle-places-01", label: "Lifestyle preview “A world of my own” (bottom)", format: SQUARE, alsoUsedOn: LIFESTYLE_BORROW },
     ],
   },
   {
@@ -76,6 +87,9 @@ export const slotGroups: SlotGroup[] = [
     slots: [
       { slot: "gabrielle-lifestyle-hero", label: "Hero", format: LANDSCAPE_RIGHT },
       { slot: "gabrielle-lifestyle-introduction", label: "An appreciation for the finer details", format: PORTRAIT_45 },
+      { slot: "gabrielle-lifestyle-scent", label: "A fragrance can tell a story", format: PORTRAIT_45, borrowsFrom: "gabrielle-lifestyle-fragrance-01" },
+      { slot: "gabrielle-lifestyle-table", label: "Good taste is meant to be shared", format: PORTRAIT_45, borrowsFrom: "gabrielle-lifestyle-wine-01" },
+      { slot: "gabrielle-lifestyle-places", label: "Some places stay with you", format: PORTRAIT_45, borrowsFrom: "gabrielle-lifestyle-places-01" },
       { slot: "gabrielle-lifestyle-gestures-01", label: "It’s the thought that makes it special", format: PORTRAIT_45 },
       { slot: "gabrielle-lifestyle-closing", label: "Every detail tells a story", format: LANDSCAPE_LEFT },
     ],
@@ -94,3 +108,8 @@ export const slotGroups: SlotGroup[] = [
 
 export const allSlots = slotGroups.flatMap((g) => g.slots);
 export const isKnownSlot = (slot: string) => allSlots.some((s) => s.slot === slot);
+export const slotLabel = (slot: string) => {
+  const group = slotGroups.find((g) => g.slots.some((s) => s.slot === slot));
+  const found = group?.slots.find((s) => s.slot === slot);
+  return found && group ? `${group.page} · ${found.label}` : slot;
+};

@@ -134,4 +134,6 @@ export type ImageContent = {
   readonly alt: string;
   /** Backoffice slot name; when set, an official photo saved there takes precedence. */
   readonly slot?: string;
+  /** Another slot whose photo shows until this one has its own. */
+  readonly fallback?: { readonly slot: string; readonly src: string | null };
 };
