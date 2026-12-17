@@ -53,7 +53,8 @@ export function SlotCard({ slot, storage }: { slot: SlotState; storage: "blob" |
             name={slot.slot}
             folder="photos"
             storage={storage}
-            label={slot.official.image ? "Replace photo" : "Upload official photo"}
+            allowGif={slot.gif}
+            label={slot.official.image ? (slot.gif ? "Replace photo / GIF" : "Replace photo") : slot.gif ? "Upload photo or GIF" : "Upload official photo"}
             onUploaded={(url) => setSlotMedia(slot.slot, "image_url", url)}
           />
           {slot.official.image && (

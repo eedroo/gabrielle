@@ -12,6 +12,8 @@ export type Slot = {
   borrowsFrom?: string;
   /** Where else on the website this same photo appears. */
   alsoUsedOn?: string;
+  /** Accepts an animated GIF as well as a photo. */
+  gif?: boolean;
 };
 
 export type SlotGroup = { page: string; href: string; slots: Slot[] };
@@ -22,6 +24,7 @@ const LANDSCAPE = "Landscape 16:9";
 const PORTRAIT_45 = "Portrait 4:5";
 const PORTRAIT_34 = "Portrait 3:4";
 const SQUARE = "Square 1:1";
+const PORTRAIT_34_GIF = "Portrait 3:4 · photo or animated GIF (under 8 MB)";
 const GALLERY_FALLBACK = "Gallery page, until photos are uploaded in Gallery.";
 const LIFESTYLE_BORROW = "Lifestyle page section, until that section has its own photo (Lifestyle group below).";
 
@@ -33,11 +36,11 @@ export const slotGroups: SlotGroup[] = [
       { slot: "gabrielle-independent-companion-hero", label: "Hero", format: LANDSCAPE, video: true },
       { slot: "gabrielle-about-portrait-01", label: "Beyond first impressions", format: PORTRAIT_45 },
       { slot: "gabrielle-home-occasion", label: "Your time, your occasion", format: LANDSCAPE, video: true },
-      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
-      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
-      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
-      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
-      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34, alsoUsedOn: GALLERY_FALLBACK },
+      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
+      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
+      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
+      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
+      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
       { slot: "gabrielle-home-connection", label: "Some things are better felt", format: LANDSCAPE, video: true },
       { slot: "gabrielle-book-me-portrait-01", label: "Let’s make time… (Book an Appointment)", format: LANDSCAPE_LEFT },
       {
@@ -108,6 +111,7 @@ export const slotGroups: SlotGroup[] = [
 
 export const allSlots = slotGroups.flatMap((g) => g.slots);
 export const isKnownSlot = (slot: string) => allSlots.some((s) => s.slot === slot);
+export const slotAcceptsGif = (slot: string) => allSlots.some((s) => s.slot === slot && s.gif);
 export const slotLabel = (slot: string) => {
   const group = slotGroups.find((g) => g.slots.some((s) => s.slot === slot));
   const found = group?.slots.find((s) => s.slot === slot);

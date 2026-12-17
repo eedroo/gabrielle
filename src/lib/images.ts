@@ -8,7 +8,7 @@ import path from "node:path";
  * Missing files fall back to the on-brand placeholder.
  */
 const DIR = path.join(process.cwd(), "public", "images");
-const EXTENSIONS = [".webp", ".avif", ".jpg", ".jpeg", ".png"];
+const EXTENSIONS = [".webp", ".avif", ".jpg", ".jpeg", ".png", ".gif"];
 
 export function resolveImage(name: string): string | null {
   for (const ext of EXTENSIONS) {
@@ -16,6 +16,9 @@ export function resolveImage(name: string): string | null {
   }
   return null;
 }
+
+/** Animated GIFs must skip Next.js image optimization to keep moving. */
+export const isGif = (src: string | null | undefined) => Boolean(src && /\.gif($|\?)/i.test(src));
 
 /**
  * Photo by SEO file name (see docs/IMAGES.md) + descriptive alt text.

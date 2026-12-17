@@ -17,11 +17,11 @@ quality you have (ideally under 3 MB, long side 2000–2500 px).
 |---|---|---|---|
 | 1 | `gabrielle-independent-companion-hero` | Home · Hero (main photo) | Landscape 16:9 or larger, subject on the right |
 | 2 | `gabrielle-about-portrait-01` | Home · "Beyond first impressions" | Portrait 4:5 |
-| 3 | `gabrielle-editorial-portrait-01` | Home · Gallery preview 1 | Portrait 3:4 |
-| 4 | `gabrielle-editorial-portrait-02` | Home · Gallery preview 2 (widest) | Portrait 3:4 |
-| 5 | `gabrielle-editorial-portrait-03` | Home · Gallery preview 3 | Portrait 3:4 |
-| 6 | `gabrielle-editorial-portrait-04` | Home · Gallery preview 4 | Portrait 3:4 |
-| 7 | `gabrielle-editorial-portrait-05` | Home · Gallery preview 5 | Portrait 3:4 |
+| 3 | `gabrielle-editorial-portrait-01` | Home · Gallery preview 1 | Portrait 3:4 · photo or GIF |
+| 4 | `gabrielle-editorial-portrait-02` | Home · Gallery preview 2 (widest) | Portrait 3:4 · photo or GIF |
+| 5 | `gabrielle-editorial-portrait-03` | Home · Gallery preview 3 | Portrait 3:4 · photo or GIF |
+| 6 | `gabrielle-editorial-portrait-04` | Home · Gallery preview 4 | Portrait 3:4 · photo or GIF |
+| 7 | `gabrielle-editorial-portrait-05` | Home · Gallery preview 5 | Portrait 3:4 · photo or GIF |
 | 8 | `gabrielle-lifestyle-fragrance-01` | Home · "A world of my own" (tall) | Vertical 3:5 |
 | 9 | `gabrielle-lifestyle-wine-01` | Home · "A world of my own" | Square 1:1 |
 | 10 | `gabrielle-lifestyle-places-01` | Home · "A world of my own" | Square 1:1 |
@@ -59,6 +59,9 @@ quality you have (ideally under 3 MB, long side 2000–2500 px).
 
 Destination cards and "Currently exploring" use the per-city photos below
 (landscape 4:3), or `gabrielle-travels-city-skyline` (#11) when a city has none.
+
+The five home gallery preview slots (#3–#7) also accept **animated GIFs** (under 8 MB);
+they are served as-is so the animation plays. Every other slot takes photos only.
 
 ## Lifestyle (`/lifestyle`)
 

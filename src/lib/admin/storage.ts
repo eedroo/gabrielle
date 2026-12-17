@@ -5,7 +5,7 @@ import { del } from "@vercel/blob";
 process.env.VERCEL_BLOB_RETRIES ??= "2";
 
 export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024; // videos included
-export const UPLOAD_CONTENT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif", "video/mp4", "video/webm"] as const;
+export const UPLOAD_CONTENT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "video/mp4", "video/webm"] as const;
 
 /**
  * The Vercel Blob read-write token. The integration names it BLOB_READ_WRITE_TOKEN,

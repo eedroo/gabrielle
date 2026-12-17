@@ -6,7 +6,8 @@ import { FormError, handle, isHttpUrl, isUploadUrl, revalidateSite, text, type F
 import { requireAdmin } from "@/lib/admin/session";
 import { removeStoredFile } from "@/lib/admin/storage";
 import { collectionDefs } from "@/content/gallery";
-import { isKnownSlot } from "@/content/slots";
+import { isKnownSlot, slotAcceptsGif } from "@/content/slots";
+import { isGif } from "@/lib/images";
 import { SETTING_KEYS } from "@/lib/settings";
 import { listTextFields, splitParagraphs, textPageLabels, type TextPageId } from "@/lib/texts";
 
@@ -88,6 +89,7 @@ export async function setSlotMedia(slot: string, field: MediaField, url: string 
   const q = await db();
   if (!isKnownSlot(slot) || !MEDIA_FIELDS.includes(field)) throw new Error("Unknown slot");
   if (url !== null && !isUploadUrl(url)) throw new Error("Invalid file address");
+  if (field === "image_url" && isGif(url) && !slotAcceptsGif(slot)) throw new Error("GIFs are only allowed in the home gallery preview");
   const [old] = await q<Record<MediaField, string | null>[]>`SELECT image_url, video_url, video_mobile_url FROM media_slots WHERE slot = ${slot}`;
   await q`
     INSERT INTO media_slots (slot, ${q(field)}) VALUES (${slot}, ${url})
@@ -116,7 +118,7 @@ const isCollection = (c: string) => collectionDefs.some((d) => d.id === c);
 
 export async function addGalleryPhoto(collection: string, url: string, alt: string) {
   const q = await db();
-  if (!isCollection(collection) || !isUploadUrl(url)) throw new Error("Invalid photo");
+  if (!isCollection(collection) || !isUploadUrl(url) || isGif(url)) throw new Error("Invalid photo");
   await q`
     INSERT INTO gallery_photos (collection, url, alt, position)
     VALUES (${collection}, ${url}, ${alt.slice(0, 200)},

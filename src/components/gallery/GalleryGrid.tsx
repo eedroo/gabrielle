@@ -5,6 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryPhoto } from "@/content/gallery";
 import { ArrowRight, Close } from "@/components/ui/Icons";
 
+/** Animated GIFs skip image optimization so they keep moving. */
+const isGif = (src: string) => /\.gif($|\?)/i.test(src);
+
 type Collection = { id: string; label: string; photos: GalleryPhoto[] };
 
 export function GalleryGrid({ collections, allLabel }: { collections: Collection[]; allLabel: string }) {
@@ -74,6 +77,7 @@ export function GalleryGrid({ collections, allLabel }: { collections: Collection
                   alt={p.alt}
                   fill
                   sizes="(min-width: 1024px) 33vw, 50vw"
+                  unoptimized={isGif(p.src)}
                   className="object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
               </div>
@@ -100,7 +104,7 @@ export function GalleryGrid({ collections, allLabel }: { collections: Collection
               </button>
             </div>
             <div className="relative flex-1" onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
-              <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
+              <Image src={current.src} alt={current.alt} fill sizes="100vw" unoptimized={isGif(current.src)} className="object-contain" />
             </div>
             <div className="flex justify-center gap-3 px-5 py-5">
               <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="border border-warm-ivory/20 p-3 hover:border-champagne hover:text-champagne">

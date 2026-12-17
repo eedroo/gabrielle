@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ImageContent } from "@/content/home";
+import { isGif } from "@/lib/images";
 import { getMediaOverrides } from "@/lib/media-slots";
 
 type Props = {
@@ -32,7 +33,7 @@ export async function EditorialImage({ image: given, className = "", sizes = "10
   if (image.src) {
     return (
       <div className={`${position} overflow-hidden ${className}`}>
-        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} unoptimized={isGif(image.src)} className="object-cover" />
       </div>
     );
   }
