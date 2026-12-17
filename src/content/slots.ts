@@ -6,8 +6,9 @@ export type Slot = {
   slot: string;
   label: string;
   format: string;
-  /** Background video allowed (photo is the cover) */
-  video?: boolean;
+  /** "background": full-width video behind the section (photo is the cover).
+   *  "clip": short loop that plays in place of the photo. */
+  video?: "background" | "clip";
   /** Until this slot has its own photo, the website shows this other slot's photo. */
   borrowsFrom?: string;
   /** Where else on the website this same photo appears. */
@@ -24,8 +25,8 @@ const LANDSCAPE = "Landscape 16:9";
 const PORTRAIT_45 = "Portrait 4:5";
 const PORTRAIT_34 = "Portrait 3:4";
 const SQUARE = "Square 1:1";
-const PORTRAIT_34_GIF = "Portrait 3:4 · photo or animated GIF (under 8 MB)";
-const GALLERY_FALLBACK = "Gallery page, until photos are uploaded in Gallery.";
+const PORTRAIT_34_GIF = "Portrait 3:4 · photo, animated GIF (under 8 MB) or short video";
+const GALLERY_FALLBACK = "Gallery page (the photo, not the video), until photos are uploaded in Gallery.";
 const LIFESTYLE_BORROW = "Lifestyle page section, until that section has its own photo (Lifestyle group below).";
 
 export const slotGroups: SlotGroup[] = [
@@ -33,15 +34,15 @@ export const slotGroups: SlotGroup[] = [
     page: "Home",
     href: "/",
     slots: [
-      { slot: "gabrielle-independent-companion-hero", label: "Hero", format: LANDSCAPE, video: true },
+      { slot: "gabrielle-independent-companion-hero", label: "Hero", format: LANDSCAPE, video: "background" },
       { slot: "gabrielle-about-portrait-01", label: "Beyond first impressions", format: PORTRAIT_45 },
-      { slot: "gabrielle-home-occasion", label: "Your time, your occasion", format: LANDSCAPE, video: true },
-      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
-      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
-      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
-      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
-      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true },
-      { slot: "gabrielle-home-connection", label: "Some things are better felt", format: LANDSCAPE, video: true },
+      { slot: "gabrielle-home-occasion", label: "Your time, your occasion", format: LANDSCAPE, video: "background" },
+      { slot: "gabrielle-editorial-portrait-01", label: "Gallery preview 1", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true, video: "clip" },
+      { slot: "gabrielle-editorial-portrait-02", label: "Gallery preview 2 (widest)", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true, video: "clip" },
+      { slot: "gabrielle-editorial-portrait-03", label: "Gallery preview 3", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true, video: "clip" },
+      { slot: "gabrielle-editorial-portrait-04", label: "Gallery preview 4", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true, video: "clip" },
+      { slot: "gabrielle-editorial-portrait-05", label: "Gallery preview 5", format: PORTRAIT_34_GIF, alsoUsedOn: GALLERY_FALLBACK, gif: true, video: "clip" },
+      { slot: "gabrielle-home-connection", label: "Some things are better felt", format: LANDSCAPE, video: "background" },
       { slot: "gabrielle-book-me-portrait-01", label: "Let’s make time… (Book an Appointment)", format: LANDSCAPE_LEFT },
       {
         slot: "gabrielle-travels-city-skyline",
@@ -100,7 +101,7 @@ export const slotGroups: SlotGroup[] = [
   {
     page: "Book Me",
     href: "/book-me",
-    slots: [{ slot: "gabrielle-book-me-hero", label: "Hero with the enquiry form", format: LANDSCAPE, video: true }],
+    slots: [{ slot: "gabrielle-book-me-hero", label: "Hero with the enquiry form", format: LANDSCAPE, video: "background" }],
   },
   {
     page: "Sharing",
@@ -112,6 +113,7 @@ export const slotGroups: SlotGroup[] = [
 export const allSlots = slotGroups.flatMap((g) => g.slots);
 export const isKnownSlot = (slot: string) => allSlots.some((s) => s.slot === slot);
 export const slotAcceptsGif = (slot: string) => allSlots.some((s) => s.slot === slot && s.gif);
+export const slotVideoKind = (slot: string) => allSlots.find((s) => s.slot === slot)?.video;
 export const slotLabel = (slot: string) => {
   const group = slotGroups.find((g) => g.slots.some((s) => s.slot === slot));
   const found = group?.slots.find((s) => s.slot === slot);

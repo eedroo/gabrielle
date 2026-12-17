@@ -5,6 +5,7 @@ import { saveSlotAlt, setSlotMedia } from "../../actions/content";
 import { MediaUpload } from "@/components/admin/MediaUpload";
 import { ActionForm, ActionButton, Badge, FormMessage, SubmitButton, inputClass } from "@/components/admin/ui";
 import type { SlotState } from "@/lib/admin/queries";
+import { VIDEO_RULES } from "@/lib/video-rules";
 
 const statusBadge = {
   official: <Badge tone="green">Official</Badge>,
@@ -65,41 +66,54 @@ export function SlotCard({ slot, storage }: { slot: SlotState; storage: "blob" |
         </div>
 
         {slot.video && (
-          <div className="space-y-2 border-t border-obsidian/10 pt-4">
+          <div className="space-y-3 border-t border-obsidian/10 pt-4">
             <p className="text-sm font-medium">
-              Background video {slot.official.video ? <Badge tone="green">Official</Badge> : slot.temporary.video ? <Badge tone="amber">Temporary</Badge> : <Badge tone="grey">None</Badge>}
+              {slot.video === "clip" ? "Short video (optional)" : "Background video"}{" "}
+              {slot.official.video ? <Badge tone="green">Official</Badge> : slot.temporary.video ? <Badge tone="amber">Temporary</Badge> : <Badge tone="grey">None</Badge>}
             </p>
-            <p className="text-xs text-obsidian/55">MP4 without sound, 8–20 s loop, under 8 MB. The photo shows while it loads.</p>
+            <p className="rounded-md bg-obsidian/5 px-2.5 py-2 text-xs leading-relaxed text-obsidian/70">
+              {VIDEO_RULES[slot.video === "clip" ? "clip" : "background"].summary}
+            </p>
             <div className="flex flex-wrap items-center gap-2">
               <MediaUpload
                 name={slot.slot}
                 folder="videos"
                 kind="video"
                 storage={storage}
+                videoRules={VIDEO_RULES[slot.video === "clip" ? "clip" : "background"]}
                 label={slot.official.video ? "Replace video" : "Upload video"}
                 onUploaded={(url) => setSlotMedia(slot.slot, "video_url", url)}
               />
               {slot.official.video && (
-                <ActionButton action={() => setSlotMedia(slot.slot, "video_url", null)} confirm="Remove this video?">
+                <ActionButton
+                  action={() => setSlotMedia(slot.slot, "video_url", null)}
+                  confirm={slot.video === "clip" ? "Remove this video? The photo or GIF shows again." : "Remove this video?"}
+                >
                   Remove
                 </ActionButton>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <MediaUpload
-                name={`${slot.slot}-mobile`}
-                folder="videos"
-                kind="video"
-                storage={storage}
-                label={slot.official.videoMobile ? "Replace phone version" : "Phone version (optional)"}
-                onUploaded={(url) => setSlotMedia(slot.slot, "video_mobile_url", url)}
-              />
-              {slot.official.videoMobile && (
-                <ActionButton action={() => setSlotMedia(slot.slot, "video_mobile_url", null)} confirm="Remove the phone version?">
-                  Remove
-                </ActionButton>
-              )}
-            </div>
+            {slot.video === "background" && (
+              <>
+                <p className="text-xs leading-relaxed text-obsidian/55">{VIDEO_RULES.backgroundMobile.summary}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <MediaUpload
+                    name={`${slot.slot}-mobile`}
+                    folder="videos"
+                    kind="video"
+                    storage={storage}
+                    videoRules={VIDEO_RULES.backgroundMobile}
+                    label={slot.official.videoMobile ? "Replace phone version" : "Phone version (optional)"}
+                    onUploaded={(url) => setSlotMedia(slot.slot, "video_mobile_url", url)}
+                  />
+                  {slot.official.videoMobile && (
+                    <ActionButton action={() => setSlotMedia(slot.slot, "video_mobile_url", null)} confirm="Remove the phone version?">
+                      Remove
+                    </ActionButton>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         )}
 

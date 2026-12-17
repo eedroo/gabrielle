@@ -3,28 +3,49 @@
 import { useEffect, useRef } from "react";
 import type { VideoSource } from "@/lib/images";
 
-/** Muted looping background video. Respects reduced-motion by staying on its first frame. */
-export function BackgroundVideo({ video, className = "" }: { video: VideoSource; className?: string }) {
+/**
+ * Muted looping video. Respects reduced-motion by staying on its first frame.
+ * `lazy`: downloads only when near the viewport and pauses off-screen
+ * (used where several play at once, e.g. the home gallery preview).
+ */
+export function BackgroundVideo({ video, className = "", lazy = false }: { video: VideoSource; className?: string; lazy?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => (query.matches ? el.pause() : el.play().catch(() => {}));
+    let inView = !lazy;
+    const apply = () => (inView && !query.matches ? el.play().catch(() => {}) : el.pause());
+
+    let io: IntersectionObserver | undefined;
+    if (lazy) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView && el.preload === "none") el.preload = "auto";
+          apply();
+        },
+        { rootMargin: "200px 0px" },
+      );
+      io.observe(el);
+    }
     apply();
     query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, []);
+    return () => {
+      io?.disconnect();
+      query.removeEventListener("change", apply);
+    };
+  }, [lazy]);
 
   return (
     <video
       ref={ref}
-      autoPlay
+      autoPlay={!lazy}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={lazy ? "none" : "metadata"}
       aria-hidden
       tabIndex={-1}
       className={`h-full w-full object-cover ${className}`}

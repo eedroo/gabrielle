@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { checkVideo, type VideoRules } from "@/lib/video-rules";
 import { uploadFile } from "./upload";
 import { buttonClass } from "./ui";
 
@@ -14,12 +15,14 @@ type Props = {
   storage: "blob" | "local";
   label?: string;
   multiple?: boolean;
+  /** Size, length and orientation limits checked before a video uploads */
+  videoRules?: VideoRules;
   /** Called once per uploaded file */
   onUploaded: (url: string, file: File) => Promise<void> | void;
 };
 
 /** File picker that uploads straight away and reports progress. */
-export function MediaUpload({ name, folder, kind = "image", storage, label, multiple, allowGif, onUploaded }: Props) {
+export function MediaUpload({ name, folder, kind = "image", storage, label, multiple, allowGif, videoRules, onUploaded }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +36,10 @@ export function MediaUpload({ name, folder, kind = "image", storage, label, mult
         if (file.type === "image/gif" && !allowGif) throw new Error("GIFs are only accepted in the home gallery preview. Please choose a photo.");
         if (file.type === "image/gif" && file.size > 8 * 1024 * 1024) throw new Error("This GIF is over 8 MB and would slow the website down. Please use a lighter one.");
         if (kind === "video" && !file.type.startsWith("video/")) throw new Error("Please choose a video (MP4).");
+        if (kind === "video" && videoRules) {
+          setProgress(0);
+          await checkVideo(file, videoRules);
+        }
         setProgress(0);
         const url = await uploadFile(file, {
           folder,

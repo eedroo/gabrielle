@@ -60,8 +60,14 @@ quality you have (ideally under 3 MB, long side 2000–2500 px).
 Destination cards and "Currently exploring" use the per-city photos below
 (landscape 4:3), or `gabrielle-travels-city-skyline` (#11) when a city has none.
 
-The five home gallery preview slots (#3–#7) also accept **animated GIFs** (under 8 MB);
-they are served as-is so the animation plays. Every other slot takes photos only.
+The five home gallery preview slots (#3–#7) also accept an **animated GIF** (under 8 MB, served
+as-is so it plays) or a **short video** that plays in place of the photo:
+MP4 (H.264), no sound, vertical 3:4 (ideally 1080×1440), 3–8 s loop, **max 15 s and 6 MB**.
+These videos load only when near the screen and pause off-screen. Every other slot takes photos only.
+
+Background videos (V1–V4): MP4 (H.264), no sound, horizontal 16:9 (ideally 1920×1080),
+8–20 s loop, **max 30 s and 12 MB**; optional vertical 9:16 phone version, same limits.
+The backoffice checks format, size, length and orientation before uploading and says what to fix.
 
 ## Lifestyle (`/lifestyle`)
 
@@ -113,7 +119,7 @@ the video (`public/videos/`).
 | V3 | `gabrielle-home-occasion` | Home · "Your time, your occasion." | needed | **new**, landscape 16:9 |
 | V4 | `gabrielle-book-me-hero` | Book Me · hero with the enquiry form | needed | already uploaded (#21) |
 
-Video specs: `.mp4` (H.264, no audio), 1920×1080, 8–20 s seamless loop, **under 8 MB**
+Video specs: `.mp4` (H.264, no audio), 1920×1080, 8–20 s seamless loop, **max 30 s and 12 MB**
 (GitHub refuses files over 100 MB, and lighter videos start faster).
 Optional vertical version for phones: same name + `-mobile` (e.g.
 `gabrielle-independent-companion-hero-mobile.mp4`, 1080×1920).
