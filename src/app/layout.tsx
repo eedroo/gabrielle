@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { site } from "@/content/site";
+import { revealScript } from "@/components/ui/Reveal";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -33,8 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        {/* Enables reveal animations before first paint; without JS content stays visible */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Reveal-on-scroll, active before first paint and independent of the JS bundle */}
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
       <body>{children}</body>
     </html>

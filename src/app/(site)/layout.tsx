@@ -2,7 +2,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TravelTicker } from "@/components/layout/TravelTicker";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { RevealObserver } from "@/components/ui/Reveal";
 import { getChannels } from "@/lib/settings";
 
 /** Public website chrome: header, travel ticker, footer and floating WhatsApp. */
@@ -18,7 +17,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main">{children}</main>
       <Footer />
       <FloatingWhatsApp />
-      <RevealObserver />
     </>
   );
 }
