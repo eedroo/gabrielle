@@ -24,7 +24,8 @@ export async function BackgroundMedia({ image, video: fileVideo, priority, class
   return (
     <div className={className}>
       <EditorialImage image={image} priority={priority} className="absolute inset-0" />
-      {video && <BackgroundVideo video={video} className="absolute inset-0" />}
+      {/* Hero videos (priority) start at once; the rest download only near the viewport. */}
+      {video && <BackgroundVideo video={video} lazy={!priority} className="absolute inset-0" />}
     </div>
   );
 }

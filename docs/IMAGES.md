@@ -66,7 +66,7 @@ MP4 (H.264), no sound, vertical 3:4 (ideally 1080×1440), 3–8 s loop, **max 15
 These videos load only when near the screen and pause off-screen. Every other slot takes photos only.
 
 Background videos (V1–V4): MP4 (H.264), no sound, horizontal 16:9 (ideally 1920×1080),
-8–20 s loop, **max 30 s and 12 MB**; optional vertical 9:16 phone version, same limits.
+8–20 s loop, **max 30 s and 12 MB**; optional vertical 9:16 phone version (720×1280 is enough), **ideally under 4 MB, max 6 MB** — it is watched on mobile data. Only hero videos load at once; the others download when the visitor gets near them.
 The backoffice checks format, size, length and orientation before uploading and says what to fix.
 
 ## Lifestyle (`/lifestyle`)

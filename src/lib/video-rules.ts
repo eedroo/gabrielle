@@ -22,9 +22,9 @@ export const VIDEO_RULES: Record<VideoKind, VideoRules> = {
   },
   backgroundMobile: {
     maxSeconds: 30,
-    maxMB: 12,
+    maxMB: 6,
     orientation: "portrait",
-    summary: "Optional version for phones · vertical 9:16, ideally 1080×1920 · max 30 s and 12 MB.",
+    summary: "Optional version for phones (watched on mobile data) · vertical 9:16, 720×1280 is enough · ideally under 4 MB, max 30 s and 6 MB.",
   },
   clip: {
     maxSeconds: 15,
