@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.seo.title, template: `%s | ${site.name}` },
   description: site.seo.description,
+  ...(!site.indexable && { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {

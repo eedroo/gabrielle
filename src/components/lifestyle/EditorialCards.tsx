@@ -22,7 +22,7 @@ export function EditorialCards({ items, tone = "light", numbered }: Props) {
           )}
           <div className="flex flex-1 flex-col p-7">
             {numbered && (
-              <span className={`font-display text-lg ${dark ? "text-champagne" : "text-muted-gold"}`} aria-hidden>
+              <span className={`font-display text-lg ${dark ? "text-champagne" : "text-gold-ink"}`} aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
             )}

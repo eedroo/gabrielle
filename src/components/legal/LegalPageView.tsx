@@ -3,7 +3,7 @@ import type { LegalBlock, LegalPage } from "@/content/legal";
 const linkify = (text: string) =>
   text.split(/(geral@onda\.work)/).map((part, i) =>
     part === "geral@onda.work" ? (
-      <a key={i} href="mailto:geral@onda.work" className="underline decoration-muted-gold underline-offset-4 hover:text-muted-gold">
+      <a key={i} href="mailto:geral@onda.work" className="underline decoration-muted-gold underline-offset-4 hover:text-gold-ink">
         {part}
       </a>
     ) : (
@@ -48,7 +48,7 @@ export function LegalPageView({ page }: { page: LegalPage }) {
           {page.sections.map((section, i) => (
             <li key={section.title}>
               <h2 className="font-display text-3xl">
-                <span className="mr-3 text-muted-gold">{i + 1}.</span>
+                <span className="mr-3 text-gold-ink">{i + 1}.</span>
                 {section.title}
               </h2>
               <div className="body-copy mt-5 space-y-4 text-obsidian/80">

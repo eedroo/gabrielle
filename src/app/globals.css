@@ -7,6 +7,8 @@
   --color-warm-ivory: #f4eee5;
   --color-champagne: #d8b995;
   --color-muted-gold: #a98a67;
+  /* Muted gold dark enough for text on ivory (4.8:1, WCAG AA); muted-gold stays for lines and borders */
+  --color-gold-ink: #7f6345;
   --color-soft-taupe: #b9aa9b;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", serif;

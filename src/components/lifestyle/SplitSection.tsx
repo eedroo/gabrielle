@@ -31,7 +31,7 @@ export function SplitSection({ eyebrow, title, paragraphs, highlight, image, bac
             {highlight && (
               <>
                 <Divider className={`mt-10 max-w-40 ${light ? "text-muted-gold" : "text-champagne"}`} />
-                <p className={`mt-8 font-display text-2xl italic leading-snug lg:text-3xl ${light ? "text-muted-gold" : "text-champagne"}`}>{highlight}</p>
+                <p className={`mt-8 font-display text-2xl italic leading-snug lg:text-3xl ${light ? "text-gold-ink" : "text-champagne"}`}>{highlight}</p>
               </>
             )}
           </div>

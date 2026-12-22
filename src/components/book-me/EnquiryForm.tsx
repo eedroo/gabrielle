@@ -233,7 +233,7 @@ export function EnquiryForm({ copy, cities, whatsappNumber }: { copy: EnquiryFor
     >
       {/* Progress */}
       <div className="flex items-center justify-between gap-4">
-        <p className="eyebrow text-muted-gold">{section.eyebrow}</p>
+        <p className="eyebrow text-gold-ink">{section.eyebrow}</p>
         <p className="eyebrow shrink-0 text-obsidian/50">{copy.stepLabel.replace("{n}", String(step))}</p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-1.5" aria-hidden>
@@ -400,7 +400,7 @@ export function EnquiryForm({ copy, cities, whatsappNumber }: { copy: EnquiryFor
           <details className="group border border-obsidian/10 bg-white/50">
             <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 [&::-webkit-details-marker]:hidden">
               <span className="eyebrow text-obsidian">{intro.preview}</span>
-              <span className="text-xl leading-none text-muted-gold transition group-open:rotate-45" aria-hidden>
+              <span className="text-xl leading-none text-gold-ink transition group-open:rotate-45" aria-hidden>
                 +
               </span>
             </summary>

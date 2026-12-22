@@ -10,7 +10,7 @@ type Props = {
 };
 
 export function SectionHeading({ eyebrow, title, as: Tag = "h2", tone = "light", align = "left", className = "" }: Props) {
-  const eyebrowColor = tone === "light" ? "text-champagne" : "text-muted-gold";
+  const eyebrowColor = tone === "light" ? "text-champagne" : "text-gold-ink";
   return (
     <div className={`${align === "center" ? "text-center" : ""} ${className}`}>
       <p className={`eyebrow ${eyebrowColor}`}>{eyebrow}</p>

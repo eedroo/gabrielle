@@ -21,7 +21,7 @@ export async function AppreciateSection() {
         <ol className="divide-y divide-obsidian/10 border-y border-obsidian/10 lg:self-center">
           {appreciate.items.map((item, i) => (
             <li key={item.title} className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4rem_1fr]" data-reveal>
-              <span className="font-display text-xl text-muted-gold" aria-hidden>
+              <span className="font-display text-xl text-gold-ink" aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>

@@ -6,7 +6,15 @@
 export const site = {
   name: "Gabrielle",
   signature: "The beauty of a genuine connection.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** The official domain (NEXT_PUBLIC_SITE_URL); before launch, Vercel's production address. */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  /**
+   * Search engines may index the site only once the official domain is set:
+   * this keeps the test address (*.vercel.app) out of Google before launch.
+   */
+  indexable: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
   seo: {
     title: "Gabrielle | Independent High Class Companion",
     description:

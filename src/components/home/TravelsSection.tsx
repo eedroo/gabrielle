@@ -25,7 +25,7 @@ export async function TravelsSection() {
 
           {rest.length > 0 && (
             <div className="mt-10">
-              <p className="eyebrow text-muted-gold">{copy.upcomingLabel}</p>
+              <p className="eyebrow text-gold-ink">{copy.upcomingLabel}</p>
               <ul className="mt-4 divide-y divide-obsidian/10 border-y border-obsidian/10">
                 {rest.map((t) => (
                   <li key={t.id} className="flex items-baseline justify-between gap-4 py-4">

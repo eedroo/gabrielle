@@ -24,7 +24,7 @@ export async function FAQSection() {
             <details key={item.q} className="group border-b border-obsidian/10">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl sm:text-2xl [&::-webkit-details-marker]:hidden">
                 <h3>{item.q}</h3>
-                <span className="text-2xl leading-none text-muted-gold transition duration-300 group-open:rotate-45" aria-hidden>
+                <span className="text-2xl leading-none text-gold-ink transition duration-300 group-open:rotate-45" aria-hidden>
                   +
                 </span>
               </summary>
