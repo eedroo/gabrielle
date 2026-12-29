@@ -9,6 +9,7 @@ import "server-only";
  */
 import { addDays, computeSlots, zonedToUtc, type SlotResult } from "@/lib/availability-core";
 import { CalendarError, calendarName, isCalendarConfigured, listEvents } from "@/lib/google-calendar";
+import { FeedError } from "@/lib/ical-feed";
 
 export type SlotAvailability = SlotResult;
 
@@ -48,7 +49,7 @@ export async function getAvailability({ date, times, durationHours }: Availabili
     }
     return computeSlots({ date, times, durationHours, events: entry.events, tz: timeZone, now: Date.now(), minNoticeMinutes, bufferMinutes });
   } catch (err) {
-    console.error("[availability]", err instanceof CalendarError ? err.message : err);
+    console.error("[availability]", err instanceof CalendarError || err instanceof FeedError ? err.message : err);
     return null;
   }
 }

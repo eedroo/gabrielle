@@ -1,9 +1,12 @@
 import "server-only";
 import { createSign } from "node:crypto";
 import type { CalendarEvent } from "@/lib/availability-core";
+import { feedCalendarName, icsUrl, listFeedEvents } from "@/lib/ical-feed";
 
 /**
- * Minimal Google Calendar client (no SDK), with two ways to sign in:
+ * Minimal Google Calendar client (no SDK). Simplest: the calendar's secret
+ * iCal address (GOOGLE_CALENDAR_ICS_URL, see ical-feed.ts) — used first when set.
+ * Otherwise the Calendar API, with two ways to sign in:
  * - OAuth refresh token (preferred when set): GOOGLE_CLIENT_ID,
  *   GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, issued by a Google account that
  *   can read the availability calendar.
@@ -45,7 +48,7 @@ function serviceAccount(): ServiceAccount | null {
 export const calendarId = () => env("GOOGLE_AVAILABILITY_CALENDAR_ID") ?? env("GOOGLE_CALENDAR_ID");
 
 export function isCalendarConfigured(): boolean {
-  return Boolean(calendarId() && (oauthClient() || env("GOOGLE_SERVICE_ACCOUNT_JSON")));
+  return Boolean(icsUrl() || (calendarId() && (oauthClient() || env("GOOGLE_SERVICE_ACCOUNT_JSON"))));
 }
 
 let cachedToken: { value: string; expires: number } | null = null;
@@ -128,6 +131,7 @@ async function api<T>(path: string, params?: Record<string, string>): Promise<T>
 
 /** Events overlapping [from, to), recurring events expanded. */
 export async function listEvents(from: number, to: number): Promise<CalendarEvent[]> {
+  if (icsUrl()) return listFeedEvents(from, to);
   const id = calendarId();
   if (!id) throw new CalendarError("GOOGLE_CALENDAR_ID is not set.");
   const events: CalendarEvent[] = [];
@@ -150,6 +154,7 @@ export async function listEvents(from: number, to: number): Promise<CalendarEven
 
 /** Calendar name, used by the backoffice to confirm the connection. */
 export async function calendarName(): Promise<string> {
+  if (icsUrl()) return feedCalendarName();
   const id = calendarId();
   if (!id) throw new CalendarError("GOOGLE_CALENDAR_ID is not set.");
   const data = await api<{ summary?: string }>(`/calendars/${encodeURIComponent(id)}`);
